@@ -1,0 +1,13 @@
+{
+  "country": "India",
+  "contacts": [
+    {
+      "country": "India",
+      "number": "112",
+      "label": "Emergency Response Support System",
+      "source_name": "Ministry of Home Affairs, Government of India",
+      "source_url": "https://www.mha.gov.in/emergency-response-support-system-erss",
+      "checked_at": "2026-12-04"
+    }
+  ]
+}
