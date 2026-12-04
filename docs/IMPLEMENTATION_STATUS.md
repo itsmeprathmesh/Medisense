@@ -319,3 +319,11 @@ Status: Implemented and verified for the master-plan scope, with explicit limits
 ## Overall status
 
 All nine milestones have implementation work and local verification. This does not mean the application is clinically validated, production-secure, or ready for public/multi-user use. Keep it local and synthetic-data-only until the blocked clinical, authentication, privacy, accessibility, provider, and legal work is completed.
+
+## Vercel multi-service preparation
+
+- Added root `vercel.json` with a FastAPI backend service (`backend/`, `app.main:app`) and Next.js frontend service (`frontend/`). `/api/(.*)` routes to the backend before the catch-all frontend route, preserving the API's existing `/api` route prefix.
+- The browser API client uses the same-origin `/api` paths on hosted domains and retains the local `127.0.0.1:8000` development fallback. Direct uploaded-file links use the same API base.
+- No service bindings are configured: frontend API calls originate in the user's browser and use the public `/api` rewrite; the backend does not call the frontend or another service.
+- This is configuration preparation, not a deployment. Both services are public through the rewrites. The backend still uses unauthenticated SQLite and filesystem storage, which are not durable Vercel storage. Authentication/authorization and persistent data/file storage remain prerequisites before exposing real user data or using this as a public multi-user application.
+- Vercel dashboard setup, service deployment, and hosted runtime verification have not been performed. Vercel Services are currently documented as beta; configure the project framework as Services before deploying.

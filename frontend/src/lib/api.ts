@@ -220,10 +220,21 @@ export interface EmergencyContact {
   checked_at: string;
 }
 
-const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
+function getApiBase() {
+  const configuredBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (configuredBase !== undefined) return configuredBase.replace(/\/$/, "");
+
+  if (typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    return "http://127.0.0.1:8000";
+  }
+
+  // On Vercel, the browser and backend share a domain; the public /api rewrite
+  // routes these requests without exposing a service URL to the client bundle.
+  return "";
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBase}${path}`, {
+  const response = await fetch(`${getApiBase()}${path}`, {
     ...init,
     cache: "no-store",
     headers: init?.body instanceof FormData
@@ -314,7 +325,7 @@ export function deleteAssessment(assessmentId: string) {
 }
 
 export function healthRecordFileUrl(recordId: string) {
-  return `${apiBase}/api/health-records/${encodeURIComponent(recordId)}/file`;
+  return `${getApiBase()}/api/health-records/${encodeURIComponent(recordId)}/file`;
 }
 
 export function transcribePrescription(file: File) {
@@ -342,7 +353,7 @@ export function deletePrescription(prescriptionId: string) {
 }
 
 export function prescriptionFileUrl(prescriptionId: string) {
-  return `${apiBase}/api/prescriptions/${encodeURIComponent(prescriptionId)}/file`;
+  return `${getApiBase()}/api/prescriptions/${encodeURIComponent(prescriptionId)}/file`;
 }
 
 export function listMedicineReminders() {

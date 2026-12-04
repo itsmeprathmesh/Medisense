@@ -116,6 +116,12 @@ The language selector offers English, Hindi, and Marathi for shared navigation a
 
 See [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) for local startup, a safe walkthrough, and integration boundaries.
 
+## Vercel multi-service configuration
+
+The repository includes a root `vercel.json` that defines a `backend` FastAPI service rooted at `backend/` and a `frontend` Next.js service rooted at `frontend/`. Requests under `/api/` are routed to FastAPI with the `/api` prefix preserved; all other paths go to Next.js. The browser uses same-origin `/api` requests on Vercel and keeps the `127.0.0.1:8000` fallback for local development. The current services do not make server-to-server calls, so no service bindings are configured. In Vercel project settings, choose the Services framework preset for this repository.
+
+This is deployment configuration only; it does not make the prototype safe for public use. Both services are public through these rewrites, and the backend currently has no authentication or per-user authorization and stores health-related data in local SQLite/files. Vercel function storage is not durable for this data. Do not deploy or use real personal health information until access controls and persistent database/file storage are implemented and reviewed. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the current security and deployment limits.
+
 ## Current scope
 
 Milestones 1–9 are implemented as local research prototypes, with translation, authentication, clinical validation, and provider limitations listed in [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Provider choice and source details are documented in [docs/AI_PROVIDER_DECISION.md](docs/AI_PROVIDER_DECISION.md), [docs/DOCTOR_FINDER_PROVIDER.md](docs/DOCTOR_FINDER_PROVIDER.md), and [docs/KNOWLEDGE_SOURCES.md](docs/KNOWLEDGE_SOURCES.md).
