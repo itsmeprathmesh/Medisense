@@ -327,3 +327,13 @@ All nine milestones have implementation work and local verification. This does n
 - No service bindings are configured: frontend API calls originate in the user's browser and use the public `/api` rewrite; the backend does not call the frontend or another service.
 - This is configuration preparation, not a deployment. Both services are public through the rewrites. The backend still uses unauthenticated SQLite and filesystem storage, which are not durable Vercel storage. Authentication/authorization and persistent data/file storage remain prerequisites before exposing real user data or using this as a public multi-user application.
 - Vercel dashboard setup, service deployment, and hosted runtime verification have not been performed. Vercel Services are currently documented as beta; configure the project framework as Services before deploying.
+
+## Presentation dashboard update
+
+- Replaced the simple landing page with a responsive workspace dashboard inspired by the supplied dark-sidebar product dashboard reference, using a MediSense violet, teal, and light-surface palette.
+- Added separate dashboard links for the symptom checker, safety alerts, assessment reports, doctor finder, prescription reader, reminders, health records, Family SOS, optional AI explanation, and settings. Availability is labeled per feature.
+- Added real backend health status and counts loaded from existing API list routes; unavailable services display an error state rather than fabricated counts.
+- Added first-visit display-name setup and profile editing. The profile is stored in this browser's local storage only; it is not authentication or a user account and does not protect the backend's saved data.
+- Verification: local backend started on `127.0.0.1:8000`; `GET /api/health` returned healthy and the dashboard rendered backend status and counts. The deployed API was also checked: `/api/health` and `POST /api/symptoms/extract` returned HTTP 200 at verification time.
+- Verification: backend test suite passed (73 tests); frontend lint and production build passed. Browser review confirmed the profile save flow and no horizontal overflow at 390px viewport width.
+- Deployment is not confirmed by these local checks. Continue to use synthetic data only; the unauthenticated SQLite/filesystem backend remains unsuitable for real personal health data or public multi-user operation.

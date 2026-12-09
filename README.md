@@ -122,6 +122,8 @@ The repository includes a root `vercel.json` that defines a `backend` FastAPI se
 
 This is deployment configuration only; it does not make the prototype safe for public use. Both services are public through these rewrites, and the backend currently has no authentication or per-user authorization and stores health-related data in local SQLite/files. Vercel function storage is not durable for this data. Do not deploy or use real personal health information until access controls and persistent database/file storage are implemented and reviewed. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the current security and deployment limits.
 
+The overview dashboard shows live backend status and real API-backed counts for saved assessments, health records, reminders, and trusted contacts. On a first visit it offers a display-name profile stored only in the browser's local storage. This is for presentation personalization only; it is not authentication, an account, or access control. Each current feature has its own dashboard link and its implementation status is labeled.
+
 ## Current scope
 
 Milestones 1–9 are implemented as local research prototypes, with translation, authentication, clinical validation, and provider limitations listed in [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Provider choice and source details are documented in [docs/AI_PROVIDER_DECISION.md](docs/AI_PROVIDER_DECISION.md), [docs/DOCTOR_FINDER_PROVIDER.md](docs/DOCTOR_FINDER_PROVIDER.md), and [docs/KNOWLEDGE_SOURCES.md](docs/KNOWLEDGE_SOURCES.md).
