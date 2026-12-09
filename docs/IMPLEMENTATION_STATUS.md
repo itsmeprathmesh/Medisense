@@ -337,3 +337,10 @@ All nine milestones have implementation work and local verification. This does n
 - Verification: local backend started on `127.0.0.1:8000`; `GET /api/health` returned healthy and the dashboard rendered backend status and counts. The deployed API was also checked: `/api/health` and `POST /api/symptoms/extract` returned HTTP 200 at verification time.
 - Verification: backend test suite passed (73 tests); frontend lint and production build passed. Browser review confirmed the profile save flow and no horizontal overflow at 390px viewport width.
 - Deployment is not confirmed by these local checks. Continue to use synthetic data only; the unauthenticated SQLite/filesystem backend remains unsuitable for real personal health data or public multi-user operation.
+
+### Vercel runtime storage correction
+
+- Production browser verification found `GET /api/health` returned HTTP 200 while the dashboard's database-backed APIs returned HTTP 500. The cause was the SQLite default path under the read-only deployed project directory.
+- The backend now selects `/tmp/medisense.sqlite3` when Vercel's runtime `VERCEL=1` is set (an explicit `MEDISENSE_DB_PATH` still takes precedence). Uploaded-file storage defaults beside that database, under `/tmp/health-records`.
+- `/tmp` allows prototype routes to run but is ephemeral and may differ across function instances. This does not provide durable or per-user storage. Use synthetic presentation data only; this is not production-safe for health information.
+- Added unit coverage for the Vercel path and explicit override. Re-deploy and verify all API routes after this correction before considering the backend restored.

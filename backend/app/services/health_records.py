@@ -23,7 +23,11 @@ _SIGNATURES = (
 
 def storage_root() -> Path:
     configured = os.getenv("MEDISENSE_RECORDS_DIR")
-    root = Path(configured).expanduser() if configured else db.database_path().parent / "health-records"
+    configured_path = Path(configured).expanduser() if configured else None
+    if os.getenv("VERCEL") == "1" and (configured_path is None or not configured_path.is_absolute()):
+        root = db.database_path().parent / "health-records"
+    else:
+        root = configured_path if configured_path is not None else db.database_path().parent / "health-records"
     if not root.is_absolute():
         root = Path(__file__).resolve().parents[3] / root
     resolved = root.resolve()

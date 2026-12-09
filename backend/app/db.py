@@ -17,6 +17,10 @@ def database_path() -> Path:
         if not path.is_absolute():
             path = Path(__file__).resolve().parents[2] / path
         return path
+    if os.getenv("VERCEL") == "1":
+        # Vercel Functions have a read-only deployment filesystem; /tmp is
+        # writable scratch space and is intentionally only demo persistence.
+        return Path("/tmp/medisense.sqlite3")
     return Path(__file__).resolve().parents[1] / "data" / "medisense.sqlite3"
 
 
