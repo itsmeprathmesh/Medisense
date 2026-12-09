@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import LanguageSelector from "@/components/LanguageSelector";
-import { listAssessments, listFamilyContacts, listHealthRecords, listMedicineReminders } from "@/lib/api";
+import { getApiBase, listAssessments, listFamilyContacts, listHealthRecords, listMedicineReminders } from "@/lib/api";
 
 type Profile = { name: string };
 type Metric = { label: string; value: string; detail: string; icon: string; tone: string };
@@ -60,13 +60,7 @@ export default function Dashboard() {
       if (!existing) setProfileOpen(true);
     });
     let active = true;
-    const configuredApi = process.env.NEXT_PUBLIC_API_BASE_URL;
-    const api = configuredApi !== undefined
-      ? configuredApi.replace(/\/$/, "")
-      : ["localhost", "127.0.0.1"].includes(window.location.hostname)
-        ? "http://127.0.0.1:8000"
-        : "";
-    void fetch(`${api}/api/health`, { cache: "no-store" }).then((response) => {
+    void fetch(`${getApiBase()}/api/health`, { cache: "no-store" }).then((response) => {
       if (!response.ok) throw new Error("Backend not healthy");
       return response.json();
     }).then((result: { status?: string }) => { if (active) setBackend(result.status === "ok" ? "online" : "offline"); })
