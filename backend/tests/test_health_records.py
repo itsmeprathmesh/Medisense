@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import db
 from app.main import app
+from app.services import health_records
 
 
 class HealthRecordApiTests(unittest.TestCase):
@@ -30,6 +31,17 @@ class HealthRecordApiTests(unittest.TestCase):
     @staticmethod
     def pdf_bytes() -> bytes:
         return b"%PDF-1.7\n1 0 obj <<>> endobj\n%%EOF"
+
+    def test_relative_local_upload_path_uses_vercel_tmp_database_directory(self):
+        with patch.dict(os.environ, {
+            "VERCEL": "1",
+            "MEDISENSE_DB_PATH": os.path.join(self.temp_dir.name, "test.sqlite3"),
+            "MEDISENSE_RECORDS_DIR": "backend/data/health-records",
+        }):
+            self.assertEqual(
+                health_records.storage_root(),
+                Path(self.temp_dir.name) / "health-records",
+            )
 
     def test_upload_requires_explicit_consent(self):
         result = self.client.post("/api/health-records", files={"file": ("record.pdf", self.pdf_bytes(), "application/pdf")})

@@ -341,6 +341,6 @@ All nine milestones have implementation work and local verification. This does n
 ### Vercel runtime storage correction
 
 - Production browser verification found `GET /api/health` returned HTTP 200 while the dashboard's database-backed APIs returned HTTP 500. The cause was the SQLite default path under the read-only deployed project directory.
-- The backend now selects `/tmp/medisense.sqlite3` when Vercel's runtime `VERCEL=1` is set (an explicit `MEDISENSE_DB_PATH` still takes precedence). Uploaded-file storage defaults beside that database, under `/tmp/health-records`.
+- The backend now selects `/tmp/medisense.sqlite3` on Vercel even when the deployment contains a relative local `MEDISENSE_DB_PATH`; an absolute custom path still takes precedence. Uploaded-file storage defaults beside that database, under `/tmp/health-records`; relative local upload paths are ignored on Vercel.
 - `/tmp` allows prototype routes to run but is ephemeral and may differ across function instances. This does not provide durable or per-user storage. Use synthetic presentation data only; this is not production-safe for health information.
 - Added unit coverage for the Vercel path and explicit override. Re-deploy and verify all API routes after this correction before considering the backend restored.

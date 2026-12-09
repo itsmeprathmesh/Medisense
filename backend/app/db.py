@@ -12,12 +12,13 @@ from typing import Any
 
 def database_path() -> Path:
     configured = os.getenv("MEDISENSE_DB_PATH")
-    if configured:
-        path = Path(configured).expanduser()
-        if not path.is_absolute():
-            path = Path(__file__).resolve().parents[2] / path
-        return path
-    if os.getenv("VERCEL") == "1":
+    is_vercel = bool(os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") or os.getenv("VERCEL_URL"))
+    configured_path = Path(configured).expanduser() if configured else None
+    if configured_path is not None and (not is_vercel or configured_path.is_absolute()):
+        if not configured_path.is_absolute():
+            configured_path = Path(__file__).resolve().parents[2] / configured_path
+        return configured_path
+    if is_vercel:
         # Vercel Functions have a read-only deployment filesystem; /tmp is
         # writable scratch space and is intentionally only demo persistence.
         return Path("/tmp/medisense.sqlite3")

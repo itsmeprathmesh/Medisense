@@ -23,11 +23,16 @@ class HealthEndpointTests(unittest.TestCase):
             self.assertEqual(db.database_path(), Path("/tmp/medisense.sqlite3"))
 
     def test_explicit_database_path_overrides_vercel_tmp_default(self) -> None:
-        with patch.dict(os.environ, {"VERCEL": "1", "MEDISENSE_DB_PATH": "custom.sqlite3"}, clear=True):
+        custom_path = Path(__file__).resolve().parent / "custom.sqlite3"
+        with patch.dict(os.environ, {"VERCEL": "1", "MEDISENSE_DB_PATH": str(custom_path)}, clear=True):
             self.assertEqual(
                 db.database_path(),
-                Path(db.__file__).resolve().parents[2] / "custom.sqlite3",
+                custom_path,
             )
+
+    def test_relative_local_database_path_uses_vercel_tmp(self) -> None:
+        with patch.dict(os.environ, {"VERCEL_ENV": "production", "MEDISENSE_DB_PATH": "backend/data/medisense.sqlite3"}, clear=True):
+            self.assertEqual(db.database_path(), Path("/tmp/medisense.sqlite3"))
 
 
 if __name__ == "__main__":
