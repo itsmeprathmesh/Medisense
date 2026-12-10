@@ -420,12 +420,12 @@ footer span { padding: 0 5px; color: #8ec5c7; }
 /* Dashboard readability and expressive visual hierarchy */
 .dashboard-shell { --dash-muted: #59677f; grid-template-columns: 260px minmax(0,1fr); font-family: ui-rounded, "Segoe UI", system-ui, sans-serif; font-size: 16px; }
 .dashboard-brand { font-size: 19px; }
-.dashboard-brand small { font-size: 10px; }
+.dashboard-brand small { font-size: 11px; }
 .sidebar-profile strong { font-size: 13px; }
 .sidebar-profile small,.sidebar-note p { font-size: 11px; }
-.sidebar-label,.dashboard-kicker { font-size: 11px; letter-spacing: .12em; }
+.sidebar-label,.dashboard-kicker { font-size: 12px; letter-spacing: .035em; text-transform: none; }
 .dashboard-nav a,.sidebar-settings { min-height: 44px; font-size: 13px; }
-.dashboard-nav a i { width: 18px; height: 18px; font-size: 11px; }
+.dashboard-nav a i { width: 18px; height: 18px; color: #fff; background: #b7473c; font-size: 11px; }
 .dashboard-topbar { min-height: 74px; }
 .dashboard-search { height: 44px; }
 .dashboard-search input { font-size: 14px; }
@@ -451,7 +451,7 @@ footer span { padding: 0 5px; color: #8ec5c7; }
 .feature-grid { gap: 14px; }
 .feature-card { min-height: 175px; padding: 18px; border-radius: 15px; }
 .feature-icon { width: 40px; height: 40px; border-radius: 12px; }
-.feature-status { top: 20px; right: 17px; padding: 6px 9px; font-size: 10px; }
+.feature-status { top: 20px; right: 17px; padding: 6px 9px; font-size: 11px; }
 .feature-card h3 { margin-top: 15px; font-size: 15px; }
 .feature-card p { min-height: 38px; color: #59677f; font-size: 12px; line-height: 1.6; }
 .feature-open { margin-top: 12px; padding-top: 10px; font-size: 12px; }
@@ -476,6 +476,60 @@ footer span { padding: 0 5px; color: #8ec5c7; }
   .feature-card { min-height: 150px; }
   .feature-card p { min-height: auto; }
   .profile-chip { font-size: 12px; }
+}
+
+/* Calm, expressive dashboard direction */
+.dashboard-shell {
+  --dash-violet: #6651d8;
+  --dash-muted: #53627b;
+  background: #f4f3fb;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.dashboard-sidebar { background: #15182d; }
+.dashboard-brand-mark { border-radius: 13px 13px 13px 5px; }
+.dashboard-nav a { border-radius: 11px; }
+.dashboard-nav a.selected { background: linear-gradient(110deg,#795fe5,#5742c3); }
+.dashboard-topbar { background: rgb(255 255 255 / 94%); backdrop-filter: blur(14px); }
+.dashboard-welcome {
+  border-color: #dfd9ff;
+  background: radial-gradient(ellipse at 92% 12%,#e5defe 0,transparent 35%), linear-gradient(120deg,#fff 0%,#fcfbff 55%,#f0edff 100%);
+  box-shadow: 0 12px 34px #5443a20d;
+}
+.dashboard-kicker { color: #5e4dc0; }
+.dashboard-welcome h1,.dashboard-section-heading h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.035em; }
+.dashboard-welcome h1 span { display: inline-block; margin-left: 3px; animation: med-sparkle 3.2s ease-in-out infinite; }
+.dashboard-primary { background: linear-gradient(110deg,#7259dc,#5140bd); }
+.dashboard-primary:hover { background: linear-gradient(110deg,#6048ca,#4633ad); box-shadow: 0 8px 20px #6048ca38; transform: translateY(-1px); }
+.dashboard-secondary:hover { border-color: #bdb2f3; background: #f8f6ff; }
+.metric-card,.feature-card { box-shadow: 0 5px 18px #1e25400a; }
+.metric-card { border-radius: 16px; }
+.feature-card {
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.feature-card::before { position: absolute; inset: 0 0 auto; height: 3px; background: #8069e5; content: ""; }
+.feature-border-blue::before { background: #5a83c8; }
+.feature-border-mint::before { background: #45a995; }
+.feature-border-amber::before { background: #d59843; }
+.feature-border-coral::before { background: #cd7165; }
+.feature-border-slate::before { background: #78869d; }
+.feature-card:hover { border-color: #c9c0f3; box-shadow: 0 14px 30px #31245c17; transform: translateY(-3px); }
+.feature-card:active { box-shadow: 0 3px 8px #31245c12; transform: translateY(-1px) scale(.995); }
+.dashboard-primary:active,.dashboard-secondary:active { transform: translateY(1px) scale(.985); }
+.feature-card:focus-visible,.profile-chip:focus-visible,.dashboard-nav a:focus-visible,.dashboard-primary:focus-visible,.dashboard-secondary:focus-visible { outline: 3px solid #8976e6; outline-offset: 3px; }
+.feature-card h3 span { display: inline-block; transition: transform .2s ease,color .2s ease; }
+.feature-card:hover h3 span { color: #7058d4; transform: translate(2px,-2px); }
+.feature-status { border: 1px solid transparent; }
+.status-available { border-color: #cfe9d8; }
+.status-prototype { border-color: #f0dfaf; }
+.status-optional { border-color: #ded6ff; }
+.sidebar-note { border-radius: 12px; }
+@keyframes med-sparkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-welcome h1 span { animation: none; }
+  .feature-card,.feature-card h3 span,.dashboard-primary,.dashboard-secondary { transition: none; }
+  .feature-card:hover,.feature-card:active,.dashboard-primary:hover,.dashboard-primary:active,.dashboard-secondary:active { transform: none; }
 }
 
 .doctor-wrap { width: min(100% - 48px, 1040px); margin: 0 auto; padding: 40px 0 54px; }
