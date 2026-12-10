@@ -417,6 +417,67 @@ footer span { padding: 0 5px; color: #8ec5c7; }
 @media (max-width: 520px) { .slide-tabs-list { width: 100%; justify-content: flex-start; }.slide-tabs-link { padding: 9px 11px; font-size: 10px; }.dashboard-sidebar .dashboard-nav { overflow-x: auto; }.dashboard-sidebar .dashboard-nav::-webkit-scrollbar { display: none; } }
 @media (max-width: 520px) { .dropdown-navigation-trigger { min-height: 34px; padding: 0 10px; font-size: 9px; }.dropdown-navigation-panel { position: fixed; top: auto; right: 12px; left: 12px; width: auto; max-width: none; max-height: min(70vh,560px); overflow-y: auto; flex-direction: column; gap: 15px; }.dropdown-navigation-entry { min-width: 0; }.navigation-language-icon { display: none; } }
 
+/* Dashboard readability and expressive visual hierarchy */
+.dashboard-shell { --dash-muted: #59677f; grid-template-columns: 260px minmax(0,1fr); font-family: ui-rounded, "Segoe UI", system-ui, sans-serif; font-size: 16px; }
+.dashboard-brand { font-size: 19px; }
+.dashboard-brand small { font-size: 10px; }
+.sidebar-profile strong { font-size: 13px; }
+.sidebar-profile small,.sidebar-note p { font-size: 11px; }
+.sidebar-label,.dashboard-kicker { font-size: 11px; letter-spacing: .12em; }
+.dashboard-nav a,.sidebar-settings { min-height: 44px; font-size: 13px; }
+.dashboard-nav a i { width: 18px; height: 18px; font-size: 11px; }
+.dashboard-topbar { min-height: 74px; }
+.dashboard-search { height: 44px; }
+.dashboard-search input { font-size: 14px; }
+.backend-pill,.topbar-actions .language-control,.topbar-actions .language-control .language-select .styled-select-trigger,.profile-chip { font-size: 12px; }
+.topbar-actions .language-control .language-select .styled-select-trigger { min-height: 38px; }
+.dashboard-content { padding-top: 32px; }
+.dashboard-welcome { min-height: 232px; padding: 34px 38px; border-radius: 20px; }
+.dashboard-welcome > div:first-child { max-width: 660px; }
+.dashboard-welcome h1 { font-size: clamp(32px,3.3vw,44px); letter-spacing: -.045em; }
+.dashboard-welcome > div > p:not(.dashboard-kicker) { color: #59677f; font-size: 15px; line-height: 1.65; }
+.dashboard-primary,.dashboard-secondary { min-height: 46px; padding: 0 17px; border-radius: 11px; font-size: 14px; }
+.art-caption { font-size: 11px; }
+.metric-grid { gap: 14px; margin-top: 18px; }
+.metric-card { min-height: 106px; grid-template-columns: 42px 1fr; padding: 16px; border-radius: 15px; }
+.metric-icon { width: 40px; height: 40px; }
+.metric-value { font-size: 25px; }
+.metric-label { color: #39465e; font-size: 13px; }
+.metric-detail { color: #64718a; font-size: 11px; }
+.dashboard-section { margin-top: 32px; }
+.dashboard-section-heading h2 { font-size: 26px; }
+.dashboard-section-heading p:not(.dashboard-kicker) { color: #59677f; font-size: 13px; }
+.feature-count { padding: 8px 12px; font-size: 11px; }
+.feature-grid { gap: 14px; }
+.feature-card { min-height: 175px; padding: 18px; border-radius: 15px; }
+.feature-icon { width: 40px; height: 40px; border-radius: 12px; }
+.feature-status { top: 20px; right: 17px; padding: 6px 9px; font-size: 10px; }
+.feature-card h3 { margin-top: 15px; font-size: 15px; }
+.feature-card p { min-height: 38px; color: #59677f; font-size: 12px; line-height: 1.6; }
+.feature-open { margin-top: 12px; padding-top: 10px; font-size: 12px; }
+.backend-error { font-size: 13px; }
+.dashboard-footer { font-size: 11px; }
+.profile-modal > p:not(.dashboard-kicker) { color: #59677f; font-size: 14px; }
+.profile-modal label { font-size: 13px; }
+.profile-modal input { min-height: 44px; font-size: 14px; }
+.profile-modal form .dashboard-primary,.profile-later { font-size: 13px; }
+@media (max-width: 1050px) { .dashboard-shell { grid-template-columns: 225px minmax(0,1fr); } }
+@media (max-width: 760px) {
+  .dashboard-nav a { min-height: 42px; font-size: 12px; }
+  .dashboard-welcome { padding: 26px; }
+  .dashboard-welcome h1 { font-size: clamp(29px,5vw,38px); }
+  .dashboard-welcome > div > p:not(.dashboard-kicker) { font-size: 14px; }
+  .metric-card { min-height: 98px; padding: 12px; }
+  .metric-value { font-size: 22px; }
+}
+@media (max-width: 500px) {
+  .dashboard-welcome h1 { max-width: 290px; font-size: 30px; }
+  .dashboard-section-heading h2 { font-size: 24px; }
+  .feature-card { min-height: 150px; }
+  .feature-card p { min-height: auto; }
+  .profile-chip { font-size: 12px; }
+}
+
 .doctor-wrap { width: min(100% - 48px, 1040px); margin: 0 auto; padding: 40px 0 54px; }
 .doctor-heading { max-width: 760px; margin-bottom: 22px; }
 .doctor-heading h1 { font-size: clamp(34px, 5vw, 48px); }
