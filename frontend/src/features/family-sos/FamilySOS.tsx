@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { StyledSelect } from "@/components/ui/styled-select";
 import { useLocale } from "@/lib/locale";
 import {
   EmergencyContact,
@@ -195,9 +196,9 @@ export default function FamilySOS() {
         <section className="checker-card sos-alert-panel" aria-labelledby="sos-alert-title">
           <div className="card-heading"><span className="card-step">02</span><div><h2 id="sos-alert-title">Prepare an alert</h2><p>The preview shows the exact recipient and message before each simulated send or SMS.</p></div></div>
           <label className="field" htmlFor="sos-recipient">Recipient
-            <select id="sos-recipient" value={selectedContactId} onChange={(event) => { setSelectedContactId(event.target.value); resetPreview(); }} disabled={contacts.length === 0}>
-              {contacts.length === 0 ? <option value="">Add a trusted contact first</option> : contacts.map((contact) => <option value={contact.contact_id} key={contact.contact_id}>{contact.name} · {contact.phone_number}</option>)}
-            </select>
+            <StyledSelect id="sos-recipient" value={selectedContactId} onChange={(value) => { setSelectedContactId(value); resetPreview(); }} disabled={contacts.length === 0} options={contacts.length === 0
+              ? [{ value: "", label: "Add a trusted contact first" }]
+              : contacts.map((contact) => ({ value: contact.contact_id, label: `${contact.name} · ${contact.phone_number}` }))} />
           </label>
           <label className="field" htmlFor="sos-sender-name">Your name for the message
             <input id="sos-sender-name" value={senderName} onChange={(event) => { setSenderName(event.target.value); resetPreview(); }} required minLength={2} maxLength={80} />

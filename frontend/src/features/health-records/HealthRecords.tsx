@@ -11,6 +11,7 @@ import {
   listHealthRecords,
   uploadHealthRecord,
 } from "@/lib/api";
+import { StyledSelect } from "@/components/ui/styled-select";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -159,10 +160,10 @@ export default function HealthRecords() {
             <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={120} placeholder="For example, lab report" />
           </label>
           <label className="field">Link to an assessment <span className="optional">Optional</span>
-            <select value={linkedAssessment} onChange={(event) => setLinkedAssessment(event.target.value)}>
-              <option value="">No linked assessment</option>
-              {assessments.map((item) => <option value={item.assessment_id} key={item.assessment_id}>{readableDate(item.created_at)} · {item.user_report.description.slice(0, 50)}</option>)}
-            </select>
+            <StyledSelect value={linkedAssessment} onChange={setLinkedAssessment} options={[
+              { value: "", label: "No linked assessment" },
+              ...assessments.map((item) => ({ value: item.assessment_id, label: `${readableDate(item.created_at)} · ${item.user_report.description.slice(0, 50)}` })),
+            ]} />
           </label>
         </div>
         <label className="record-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>I consent to saving this document locally on this device. I understand this unauthenticated prototype is not for real patient data or remote use.</span></label>

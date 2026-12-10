@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { StyledSelect } from "@/components/ui/styled-select";
 import {
   AssessmentReport,
   AIExplanation,
@@ -237,10 +238,9 @@ export default function SymptomChecker() {
           <div className="form-grid">
             <label className="field">
               <span>Age band <span className="optional">Optional</span></span>
-              <select value={form.age_band} onChange={(event) => setField("age_band", event.target.value)}>
-                <option value="">Prefer not to say / not provided</option>
-                <option value="under_18">Under 18</option><option value="18_39">18–39</option><option value="40_64">40–64</option><option value="65_plus">65+</option>
-              </select>
+              <StyledSelect value={form.age_band} onChange={(value) => setField("age_band", value)} options={[
+                { value: "", label: "Prefer not to say / not provided" }, { value: "under_18", label: "Under 18" }, { value: "18_39", label: "18–39" }, { value: "40_64", label: "40–64" }, { value: "65_plus", label: "65+" },
+              ]} />
             </label>
             <div className="field field-wide">
               <label htmlFor="symptom-description">What are you experiencing? <span className="required">Required</span></label>
@@ -249,8 +249,8 @@ export default function SymptomChecker() {
             </div>
             <label className="field"><span>When did it begin? <span className="optional">Optional</span></span><input value={form.onset} onChange={(event) => setField("onset", event.target.value)} maxLength={120} placeholder="For example, this morning" /></label>
             <label className="field"><span>How long has it lasted? <span className="optional">Optional</span></span><input value={form.duration} onChange={(event) => setField("duration", event.target.value)} maxLength={120} placeholder="For example, about two days" /></label>
-            <label className="field"><span>How would you describe its severity? <span className="optional">Optional</span></span><select value={form.severity} onChange={(event) => setField("severity", event.target.value)}><option value="">Not provided</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option><option value="unsure">Unsure</option></select></label>
-            <label className="field"><span>How has it changed? <span className="optional">Optional</span></span><select value={form.progression} onChange={(event) => setField("progression", event.target.value)}><option value="">Not provided</option><option value="improving">Improving</option><option value="unchanged">Unchanged</option><option value="worsening">Worsening</option><option value="unsure">Unsure</option></select></label>
+            <label className="field"><span>How would you describe its severity? <span className="optional">Optional</span></span><StyledSelect value={form.severity} onChange={(value) => setField("severity", value)} options={[{ value: "", label: "Not provided" }, { value: "mild", label: "Mild" }, { value: "moderate", label: "Moderate" }, { value: "severe", label: "Severe" }, { value: "unsure", label: "Unsure" }]} /></label>
+            <label className="field"><span>How has it changed? <span className="optional">Optional</span></span><StyledSelect value={form.progression} onChange={(value) => setField("progression", value)} options={[{ value: "", label: "Not provided" }, { value: "improving", label: "Improving" }, { value: "unchanged", label: "Unchanged" }, { value: "worsening", label: "Worsening" }, { value: "unsure", label: "Unsure" }]} /></label>
             <label className="field"><span>Temperature in °C <span className="optional">Optional · user-entered</span></span><input type="number" min="25" max="50" step="0.1" value={form.temperature_c} onChange={(event) => setField("temperature_c", event.target.value)} placeholder="If measured" /></label>
             <label className="field"><span>Relevant health history <span className="optional">Optional</span></span><textarea value={form.medical_history} onChange={(event) => setField("medical_history", event.target.value)} maxLength={1000} rows={3} placeholder="Only if you choose to share" /></label>
             <label className="field"><span>Current medicines <span className="optional">Optional</span></span><textarea value={form.current_medicines} onChange={(event) => setField("current_medicines", event.target.value)} maxLength={1000} rows={3} placeholder="Only if you choose to share" /></label>
@@ -279,9 +279,7 @@ export default function SymptomChecker() {
                 <label className="question-row" key={question.id}>
                   <span className="question-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="question-copy"><strong>{question.prompt}</strong><small>{question.reason}</small></span>
-                  <select aria-label={question.prompt} value={safetyAnswers[question.id] ?? ""} onChange={(event) => event.target.value && chooseSafetyAnswer(question.id, event.target.value as SafetyAnswer["answer"])}>
-                    <option value="">Choose / not answered</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">I’m unsure</option><option value="skipped">Skip</option>
-                  </select>
+                  <StyledSelect aria-label={question.prompt} value={safetyAnswers[question.id] ?? ""} onChange={(value) => value && chooseSafetyAnswer(question.id, value as SafetyAnswer["answer"])} options={[{ value: "", label: "Choose / not answered" }, { value: "yes", label: "Yes" }, { value: "no", label: "No" }, { value: "unknown", label: "I’m unsure" }, { value: "skipped", label: "Skip" }]} />
                 </label>
               ))}
             </div>
@@ -299,9 +297,7 @@ export default function SymptomChecker() {
                     {question.response_type === "free_text" || question.response_type === "free_text_optional" ? (
                       <textarea id={`followup-${question.id}`} value={answer.value ?? ""} maxLength={1000} rows={2} onChange={(event) => updateFollowUp(question, event.target.value, event.target.value.trim() ? "answered" : "asked")} />
                     ) : (
-                      <select id={`followup-${question.id}`} value={answer.value ?? ""} onChange={(event) => updateFollowUp(question, event.target.value, event.target.value ? event.target.value === "unknown" ? "unknown" : event.target.value === "skipped" ? "skipped" : "answered" : "asked")}>
-                        <option value="">Choose / not answered</option>{question.choices.map((choice) => <option value={choice} key={choice}>{choice}</option>)}<option value="unknown">Unknown</option><option value="skipped">Skip</option>
-                      </select>
+                      <StyledSelect id={`followup-${question.id}`} value={answer.value ?? ""} onChange={(value) => updateFollowUp(question, value, value ? value === "unknown" ? "unknown" : value === "skipped" ? "skipped" : "answered" : "asked")} options={[{ value: "", label: "Choose / not answered" }, ...question.choices.map((choice) => ({ value: choice, label: choice })), { value: "unknown", label: "Unknown" }, { value: "skipped", label: "Skip" }]} />
                     )}
                     {(question.response_type === "free_text" || question.response_type === "free_text_optional") && (
                       <div className="answer-state-actions"><button type="button" aria-pressed={answer.status === "unknown"} className={answer.status === "unknown" ? "answer-state selected" : "answer-state"} onClick={() => updateFollowUp(question, "", "unknown")}>Mark unknown</button><button type="button" aria-pressed={answer.status === "skipped"} className={answer.status === "skipped" ? "answer-state selected" : "answer-state"} onClick={() => updateFollowUp(question, "", "skipped")}>Skip question</button></div>

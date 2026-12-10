@@ -1,13 +1,14 @@
 "use client";
 
 import { useLocale, type Locale } from "@/lib/locale";
+import { StyledSelect } from "@/components/ui/styled-select";
 
 export default function LanguageSelector() {
   const { locale, setLocale, t } = useLocale();
-  return <label className="language-control">
+  return <div className="language-control">
     <span>{t("language")}</span>
-    <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)} aria-label={t("language")}>
-      <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
-    </select>
-  </label>;
+    <StyledSelect className="language-select" value={locale} onChange={(value) => setLocale(value as Locale)} aria-label={t("language")} options={[
+      { value: "en", label: "English" }, { value: "hi", label: "हिन्दी" }, { value: "mr", label: "मराठी" },
+    ]} />
+  </div>;
 }
