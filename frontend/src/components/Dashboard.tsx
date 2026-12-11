@@ -92,7 +92,6 @@ export default function Dashboard() {
   return <div className="dashboard-shell">
     <aside className="dashboard-sidebar" aria-label="Dashboard sidebar">
       <Link className="dashboard-brand" href="/"><span className="dashboard-brand-mark">M</span><span>MediSense<small>AI health workspace</small></span></Link>
-      <div className="sidebar-profile"><span className="avatar">{profile?.name?.charAt(0).toUpperCase() || "G"}</span><span><strong>{profile?.name || "Guest profile"}</strong><small>Local demo profile</small></span><button aria-label="Edit profile" className="profile-edit" onClick={() => { setNameDraft(profile?.name ?? ""); setProfileOpen(true); }}>⌄</button></div>
       <p className="sidebar-label">Workspace</p>
       <nav className="dashboard-nav" aria-label="Main navigation">{navigation.map((item, index) => <Link className={index === 0 ? "selected" : ""} href={item.href} key={item.href}><span aria-hidden="true">{item.icon}</span>{item.label}{item.label === "Safety alerts" && <i>!</i>}</Link>)}</nav>
       <div className="sidebar-bottom"><Link href="/settings" className="sidebar-settings"><span>⚙</span> Settings</Link><div className="sidebar-note"><span>ⓘ</span><p>Research prototype<br/>No clinical validation claimed</p></div></div>
